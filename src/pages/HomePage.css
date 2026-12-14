@@ -1,5 +1,7 @@
 .home-page {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .home-page h1 {
@@ -24,4 +26,38 @@
 .placeholder-section p {
   margin: var(--spacing-md) 0;
   color: var(--text-light);
+}
+
+/* Search Section Styling */
+.home-search-section {
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.home-search-section .search-box {
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .home-search-section {
+    padding: var(--spacing-xl) var(--spacing-lg);
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .home-search-section {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .home-search-section .search-box {
+    max-width: 100%;
+  }
 }
