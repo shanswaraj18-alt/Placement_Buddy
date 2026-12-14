@@ -1,16 +1,25 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import HeroSection from '../components/Home/HeroSection'
 import './HomePage.css'
 
 function HomePage() {
+  const navigate = useNavigate()
+
+  const handleSearchClick = () => {
+    navigate('/chat')
+  }
+
+  const handleUploadClick = () => {
+    navigate('/documents')
+  }
+
   return (
     <div className="home-page">
-      <h1>Welcome to Placement Buddy</h1>
-      <p className="subtitle">Your AI-powered placement preparation assistant</p>
-      
-      <div className="placeholder-section">
-        <p>Home page content will be built in Task 006-009</p>
-        <p>Hero section, search box, and example questions coming soon...</p>
-      </div>
+      <HeroSection 
+        onSearchClick={handleSearchClick}
+        onUploadClick={handleUploadClick}
+      />
     </div>
   )
 }
