@@ -21,6 +21,9 @@ function Navbar() {
           <li className="navbar-item">
             <Link to="/documents" className="navbar-link">Documents</Link>
           </li>
+          <li className="navbar-item">
+            <Link to="/showcase" className="navbar-link" title="TASK-004 Demo">Components</Link>
+          </li>
         </ul>
       </div>
     </nav>

@@ -10,11 +10,17 @@
     "preview": "vite preview",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["placement", "recruitment", "RAG", "AI"],
+  "keywords": [
+    "placement",
+    "recruitment",
+    "RAG",
+    "AI"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "axios": "^1.22.0",
+    "prop-types": "^15.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",

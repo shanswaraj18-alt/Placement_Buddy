@@ -4,6 +4,7 @@ import Layout from './components/Layout/Layout'
 import HomePage from './pages/HomePage'
 import ChatPage from './pages/ChatPage'
 import DocumentManagementPage from './pages/DocumentManagementPage'
+import ComponentShowcase from './pages/ComponentShowcase'
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/chat" element={<ChatPage />} />
           <Route path="/documents" element={<DocumentManagementPage />} />
+          <Route path="/showcase" element={<ComponentShowcase />} />
         </Routes>
       </Layout>
     </Router>
