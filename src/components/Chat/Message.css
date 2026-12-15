@@ -1,0 +1,255 @@
+/* Message Component - Task 010 */
+
+.message {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  align-items: flex-end;
+  animation: slideUpFade 0.3s ease-out;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Avatar */
+.message-avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--secondary-color);
+  border-radius: 50%;
+  font-size: 1.25rem;
+}
+
+.message-user .message-avatar {
+  background-color: var(--primary-color);
+  opacity: 0.8;
+  align-self: flex-end;
+  margin-bottom: 2px;
+}
+
+.message-assistant .message-avatar {
+  background-color: var(--accent-color);
+  opacity: 0.8;
+  align-self: flex-end;
+  margin-bottom: 2px;
+}
+
+.message-avatar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+/* Content wrapper */
+.message-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  align-items: flex-start;
+  max-width: 85%;
+}
+
+.message-user .message-content {
+  align-items: flex-end;
+}
+
+.message-assistant .message-content {
+  align-items: flex-start;
+}
+
+/* Message bubble */
+.message-bubble {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: 0.75rem;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.message-user .message-bubble {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+  border-bottom-right-radius: 4px;
+}
+
+.message-assistant .message-bubble {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 4px;
+}
+
+/* Message text */
+.message-text {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.message-user .message-text {
+  color: white;
+}
+
+.message-assistant .message-text {
+  color: var(--text-dark);
+}
+
+/* Sources styling */
+.message-sources {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: var(--font-size-sm);
+}
+
+.message-user .message-sources {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.message-sources-label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.message-sources-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.message-source-item {
+  opacity: 0.85;
+  padding-left: var(--spacing-sm);
+  position: relative;
+}
+
+.message-source-item::before {
+  content: '📄';
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Timestamp */
+.message-timestamp {
+  font-size: 0.75rem;
+  color: var(--text-lighter);
+  margin-top: var(--spacing-xs);
+  align-self: flex-end;
+}
+
+.message-user .message-timestamp {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .message {
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .message-content {
+    max-width: 90%;
+  }
+
+  .message-bubble {
+    padding: var(--spacing-md);
+  }
+
+  .message-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .message-text {
+    font-size: 0.95rem;
+  }
+
+  .message-sources {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .message {
+    gap: var(--spacing-xs);
+  }
+
+  .message-content {
+    max-width: 95%;
+  }
+
+  .message-bubble {
+    padding: 10px 12px;
+    border-radius: 0.625rem;
+  }
+
+  .message-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+
+  .message-text {
+    font-size: 0.9rem;
+  }
+
+  .message-sources {
+    font-size: 0.7rem;
+  }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) and (pointer: coarse) {
+  .message-bubble {
+    padding: 12px 16px;
+  }
+}
+
+/* Accessibility: Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .message {
+    animation: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .message {
+    page-break-inside: avoid;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .message-avatar {
+    display: none;
+  }
+
+  .message-content {
+    max-width: 100%;
+  }
+}

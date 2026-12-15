@@ -1,0 +1,130 @@
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 200px);
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  background-color: #f8fafc;
+  gap: var(--spacing-2xl);
+}
+
+.chat-page-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  animation: slideUpFade 0.6s ease-out;
+}
+
+.chat-page-title {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0 0 var(--spacing-md) 0;
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #0369a1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.chat-page-subtitle {
+  font-size: 1.025rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chat-page {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .chat-page-header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .chat-page-title {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+
+  .chat-page-subtitle {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-page {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .chat-page-header {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .chat-page-title {
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+  }
+
+  .chat-page-subtitle {
+    font-size: 0.875rem;
+  }
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .chat-page {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .chat-page-header {
+    padding: var(--spacing-md);
+  }
+
+  .chat-page-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .chat-page-query {
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-page {
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .chat-page-header {
+    padding: var(--spacing-md);
+  }
+
+  .chat-page-title {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .chat-page-query {
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+  }
+
+  .chat-page-filter-badge {
+    font-size: 0.65rem;
+    padding: 3px 8px;
+  }
+}

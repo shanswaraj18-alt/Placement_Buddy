@@ -1,0 +1,174 @@
+/* DocumentCard Component - Task 017 */
+
+.document-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  transition: all var(--transition-normal);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.document-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+.document-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.document-card-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+
+.document-card-title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.document-card-status {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.document-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+}
+
+.document-card-meta-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.document-card-meta-label {
+  font-weight: 600;
+  color: var(--text-dark);
+  min-width: 60px;
+}
+
+.document-card-meta-value {
+  color: var(--text-light);
+  flex: 1;
+  text-align: right;
+}
+
+.document-card-meta-value.status-indexed {
+  color: var(--success-color);
+  font-weight: 600;
+}
+
+.document-card-meta-value.status-pending {
+  color: var(--warning-color);
+  font-weight: 600;
+}
+
+.document-card-meta-value.status-failed {
+  color: var(--error-color);
+  font-weight: 600;
+}
+
+.document-card-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.document-card-actions button {
+  flex: 1;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .document-card {
+    padding: var(--spacing-md);
+  }
+
+  .document-card-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .document-card-title {
+    font-size: 0.95rem;
+  }
+
+  .document-card-status {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .document-card {
+    padding: var(--spacing-md);
+  }
+
+  .document-card-header {
+    gap: var(--spacing-sm);
+  }
+
+  .document-card-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.25rem;
+  }
+
+  .document-card-title {
+    font-size: 0.9rem;
+  }
+
+  .document-card-meta {
+    font-size: 0.75rem;
+  }
+
+  .document-card-meta-item {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .document-card-meta-label {
+    min-width: unset;
+  }
+
+  .document-card-meta-value {
+    text-align: left;
+  }
+
+  .document-card-actions {
+    gap: var(--spacing-xs);
+  }
+}
+
+/* Accessibility: Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .document-card {
+    transition: none;
+  }
+
+  .document-card:hover {
+    transform: none;
+  }
+}

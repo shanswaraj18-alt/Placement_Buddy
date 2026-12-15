@@ -1,0 +1,162 @@
+/* Error Message Component Styles */
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: 0.375rem;
+  margin: var(--spacing-md) 0;
+  animation: slideIn 0.3s ease-in-out;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Error Type - Error */
+.error-error {
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #991b1b;
+}
+
+.error-error .error-icon {
+  color: var(--error-color);
+}
+
+.error-error .error-close:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Error Type - Warning */
+.error-warning {
+  background-color: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #92400e;
+}
+
+.error-warning .error-icon {
+  color: var(--warning-color);
+}
+
+.error-warning .error-close:hover {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+/* Error Type - Success */
+.error-success {
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #065f46;
+}
+
+.error-success .error-icon {
+  color: var(--success-color);
+}
+
+.error-success .error-close:hover {
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+/* Icon */
+.error-icon {
+  flex-shrink: 0;
+  font-size: var(--font-size-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+/* Text */
+.error-text {
+  flex: 1;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Close Button */
+.error-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  border-radius: 0.25rem;
+  opacity: 0.7;
+}
+
+.error-close:hover {
+  opacity: 1;
+}
+
+.error-close:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.error-close:active {
+  transform: scale(0.95);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .error-message {
+    padding: var(--spacing-md) var(--spacing-md);
+    gap: var(--spacing-sm);
+    margin: var(--spacing-md) 0;
+  }
+
+  .error-icon {
+    width: 20px;
+    height: 20px;
+    font-size: var(--font-size-base);
+  }
+
+  .error-text {
+    font-size: var(--font-size-sm);
+  }
+
+  .error-close {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Multiple messages stacking */
+.error-message + .error-message {
+  margin-top: var(--spacing-sm);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .error-message {
+    animation: none;
+  }
+  
+  .error-close:active {
+    transform: none;
+  }
+}
+

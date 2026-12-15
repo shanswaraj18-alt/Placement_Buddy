@@ -1,0 +1,231 @@
+/* MessageList Component - Task 012 */
+
+.message-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  position: relative;
+  background-color: var(--bg-light);
+}
+
+.message-list-container {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-lg);
+  gap: var(--spacing-md);
+  flex-grow: 1;
+}
+
+/* Empty state */
+.message-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  flex-grow: 1;
+  color: var(--text-light);
+}
+
+.message-list-empty-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.6;
+}
+
+.message-list-empty-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.message-list-empty-text {
+  font-size: var(--font-size-base);
+  color: var(--text-light);
+  margin: 0;
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+/* Loading state */
+.message-list-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background-color: var(--bg-darker);
+  border-radius: 0.5rem;
+  margin: var(--spacing-md) 0;
+}
+
+.message-list-loading-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* Scroll-to-bottom button */
+.message-list-scroll-button {
+  position: absolute;
+  bottom: var(--spacing-lg);
+  right: var(--spacing-lg);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  border: none;
+  color: white;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transition: all var(--transition-normal);
+  z-index: 10;
+  opacity: 0.9;
+}
+
+.message-list-scroll-button:hover {
+  background-color: #1d4ed8;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+  transform: scale(1.1);
+}
+
+.message-list-scroll-button:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.message-list-scroll-button:active {
+  transform: scale(0.95);
+}
+
+/* Scrollbar styling */
+.message-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.message-list::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.message-list::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 999px;
+}
+
+.message-list::-webkit-scrollbar-thumb:hover {
+  background-color: #bfdbfe;
+}
+
+/* Firefox scrollbar */
+.message-list {
+  scrollbar-color: var(--border-color) transparent;
+  scrollbar-width: thin;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .message-list-container {
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .message-list-empty-icon {
+    font-size: 2.5rem;
+  }
+
+  .message-list-empty {
+    padding: var(--spacing-xl);
+  }
+
+  .message-list-scroll-button {
+    width: 36px;
+    height: 36px;
+    bottom: var(--spacing-md);
+    right: var(--spacing-md);
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .message-list-container {
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .message-list-empty {
+    padding: var(--spacing-lg);
+  }
+
+  .message-list-empty-icon {
+    font-size: 2rem;
+  }
+
+  .message-list-empty-title {
+    font-size: 1rem;
+  }
+
+  .message-list-empty-text {
+    font-size: 0.875rem;
+    max-width: 250px;
+  }
+
+  .message-list-scroll-button {
+    width: 32px;
+    height: 32px;
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) and (pointer: coarse) {
+  .message-list-scroll-button {
+    width: 44px;
+    height: 44px;
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+  }
+}
+
+/* Accessibility: Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .message-list-scroll-button {
+    transition: none;
+  }
+
+  .message-list-scroll-button:hover {
+    transform: none;
+  }
+
+  .message-list-scroll-button:active {
+    transform: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .message-list-scroll-button {
+    display: none;
+  }
+
+  .message-list-loading {
+    display: none;
+  }
+
+  .message-list {
+    height: auto;
+    overflow: visible;
+  }
+}

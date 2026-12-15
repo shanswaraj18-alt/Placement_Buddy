@@ -1,0 +1,137 @@
+.documents-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-lg);
+}
+
+.documents-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.documents-page-title {
+  color: var(--primary-color);
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.documents-page-subtitle {
+  color: var(--text-light);
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.documents-page-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background-color: var(--bg-darker);
+  border: 1px solid var(--border-color);
+  border-radius: 0.375rem;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.documents-page-upload-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.documents-page-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.documents-list-title {
+  color: var(--text-dark);
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .documents-page {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-xl);
+  }
+
+  .documents-page-title {
+    font-size: 1.5rem;
+  }
+
+  .documents-page-stats {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--spacing-sm);
+  }
+
+  .stat-card {
+    padding: var(--spacing-md);
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .documents-page {
+    padding: var(--spacing-md);
+    gap: var(--spacing-lg);
+  }
+
+  .documents-page-title {
+    font-size: 1.25rem;
+  }
+
+  .documents-page-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .documents-page-stats {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .stat-card {
+    padding: 10px 12px;
+    gap: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .documents-list-title {
+    font-size: 1rem;
+  }
+}
