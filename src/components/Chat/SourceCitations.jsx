@@ -2,71 +2,55 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import './SourceCitations.css'
 
-/**
- * SourceCitations Component - Display source document references
- * 
- * @param {array} sources - Array of source citations
- * @param {function} onSourceClick - Optional callback when source is clicked
- */
 function SourceCitations({ sources = [], onSourceClick = null }) {
   if (!sources || sources.length === 0) {
     return null
   }
 
-  const handleSourceClick = (source) => {
-    if (onSourceClick) {
-      onSourceClick(source)
-    }
+  const getSourceName = (item) => {
+    const location = item.source || {}
+
+    return (
+      location.s3Location?.uri ||
+      location.webLocation?.url ||
+      location.customDocumentLocation?.id ||
+      'Knowledge Base Document'
+    )
   }
 
   return (
-    <section className="source-citations" role="region" aria-label="Source citations">
-      <h3 className="source-citations-title">📚 Referenced Sources</h3>
-      
+    <section
+      className="source-citations"
+      role="region"
+      aria-label="Source citations"
+    >
+      <h3 className="source-citations-title">
+        📚 Retrieved Sources
+      </h3>
+
       <ul className="source-citations-list">
-        {sources.map((source, idx) => (
+        {sources.map((item, idx) => (
           <li key={idx} className="source-citation-item">
             <button
               className="source-citation-button"
-              onClick={() => handleSourceClick(source)}
+              onClick={() => onSourceClick?.(item)}
               type="button"
-              aria-label={`View ${source.documentName}`}
             >
               <div className="source-citation-header">
                 <span className="source-citation-document">
-                  📄 {source.documentName}
+                  📄 {getSourceName(item)}
                 </span>
-                {source.pageNumber && (
-                  <span className="source-citation-page">
-                    p. {source.pageNumber}
-                  </span>
-                )}
               </div>
-              
-              {source.section && (
-                <div className="source-citation-section">
-                  <span className="source-citation-section-label">Section:</span>
-                  <span className="source-citation-section-value">
-                    {source.section}
-                  </span>
-                </div>
-              )}
 
-              {source.snippet && (
+              {item.content && (
                 <div className="source-citation-snippet">
-                  <em>"{source.snippet}"</em>
+                  <em>{item.content}</em>
                 </div>
               )}
 
-              {source.relevanceScore && (
+              {typeof item.score === 'number' && (
                 <div className="source-citation-score">
-                  <span className="source-citation-score-label">Relevance:</span>
-                  <div className="source-citation-score-bar">
-                    <div 
-                      className="source-citation-score-fill"
-                      style={{ width: `${source.relevanceScore * 100}%` }}
-                    />
-                  </div>
+                  Relevance: {(item.score * 100).toFixed(1)}%
                 </div>
               )}
             </button>
@@ -78,14 +62,7 @@ function SourceCitations({ sources = [], onSourceClick = null }) {
 }
 
 SourceCitations.propTypes = {
-  sources: PropTypes.arrayOf(PropTypes.shape({
-    documentId: PropTypes.string,
-    documentName: PropTypes.string.isRequired,
-    pageNumber: PropTypes.number,
-    section: PropTypes.string,
-    snippet: PropTypes.string,
-    relevanceScore: PropTypes.number,
-  })),
+  sources: PropTypes.arrayOf(PropTypes.object),
   onSourceClick: PropTypes.func,
 }
 

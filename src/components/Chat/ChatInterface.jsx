@@ -3,20 +3,16 @@ import PropTypes from 'prop-types'
 import MessageList from './MessageList'
 import SourceCitations from './SourceCitations'
 import ChatInput from './ChatInput'
+import { chatAPI } from '../../services/api'
 import './ChatInterface.css'
 
-/**
- * ChatInterface Component - Main chat conversation interface
- * 
- * @param {array} initialMessages - Initial messages to display
- * @param {function} onSendMessage - Callback when user sends message
- */
-function ChatInterface({ initialMessages = [], onSendMessage = null }) {
+function ChatInterface({ initialMessages = [] }) {
   const [messages, setMessages] = useState(initialMessages)
   const [isLoading, setIsLoading] = useState(false)
 
   const handleSendMessage = async (text) => {
-    // Add user message
+    if (!text.trim() || isLoading) return
+
     const userMessage = {
       id: `msg-${Date.now()}`,
       messageText: text,
@@ -25,53 +21,89 @@ function ChatInterface({ initialMessages = [], onSendMessage = null }) {
       retrievedDocuments: [],
       sources: [],
     }
-    setMessages([...messages, userMessage])
+
+    setMessages((previousMessages) => [
+      ...previousMessages,
+      userMessage,
+    ])
+
     setIsLoading(true)
 
-    // Call optional callback
-    if (onSendMessage) {
-      onSendMessage(text)
-    }
+    try {
+      const data = await chatAPI.sendQuery(text)
 
-    // TODO: Replace this with actual backend API call to AWS Bedrock
-    // Expected API call:
-    // const response = await fetch('/api/chat', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify({ 
-    //     message: text,
-    //     sessionId: sessionId,
-    //     filters: { company, branch }
-    //   })
-    // })
+      const results = data.results || []
 
-    // Simulate API call delay
-    setTimeout(() => {
+      const answer = results.length > 0
+        ? results
+            .map((item) => item.content)
+            .filter(Boolean)
+            .join('\n\n')
+        : 'I could not find relevant information in the knowledge base. Please try another question.'
+
+      const assistantMessage = {
+        id: `msg-${Date.now()}-assistant`,
+        messageText: answer,
+        userRole: 'assistant',
+        timestamp: new Date().toISOString(),
+        retrievedDocuments: results,
+        sources: results,
+      }
+
+      setMessages((previousMessages) => [
+        ...previousMessages,
+        assistantMessage,
+      ])
+    } catch (error) {
+      console.error('Chat API Error:', error)
+
+      const errorMessage = {
+        id: `msg-${Date.now()}-error`,
+        messageText: `Sorry, I couldn't connect to Placement Buddy. ${
+          error.response?.data?.error ||
+          error.message ||
+          'Please try again.'
+        }`,
+        userRole: 'assistant',
+        timestamp: new Date().toISOString(),
+        retrievedDocuments: [],
+        sources: [],
+      }
+
+      setMessages((previousMessages) => [
+        ...previousMessages,
+        errorMessage,
+      ])
+    } finally {
       setIsLoading(false)
-    }, 500)
+    }
   }
 
-  // Get latest sources from last assistant message
   const latestSources = messages.length > 0
     ? messages[messages.length - 1].sources || []
     : []
 
   return (
     <div className="chat-interface">
-      <MessageList messages={messages} isLoading={isLoading} />
+      <MessageList
+        messages={messages}
+        isLoading={isLoading}
+      />
 
       {latestSources.length > 0 && (
         <SourceCitations sources={latestSources} />
       )}
 
-      <ChatInput onSendMessage={handleSendMessage} isLoading={isLoading} />
+      <ChatInput
+        onSendMessage={handleSendMessage}
+        isLoading={isLoading}
+      />
     </div>
   )
 }
 
 ChatInterface.propTypes = {
-  initialMessages: PropTypes.arrayOf(PropTypes.object),
-  onSendMessage: PropTypes.func,
+  initialMessages: PropTypes.array,
 }
 
 export default ChatInterface
