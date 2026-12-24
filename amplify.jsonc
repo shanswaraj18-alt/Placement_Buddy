@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "appName": "placementbuddy",
+  "api": {
+    "endpoints": [
+      {
+        "name": "placement-buddy-api",
+        "lambdaFunction": "placement-buddy-api",
+        "region": "ap-southeast-2"
+      }
+    ]
+  },
+  "hosting": {
+    "amplifyApp": true
+  },
+  "spa_fallback": "/index.html"
+}
