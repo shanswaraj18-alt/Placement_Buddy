@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const API_BASE_URL =
-  'https://taqhv0he23.execute-api.ap-southeast-2.amazonaws.com/default/placement-buddy-api'
+  'https://taqhv0he23.execute-api.ap-southeast-2.amazonaws.com/default'
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -13,7 +13,7 @@ const apiClient = axios.create({
 
 export const chatAPI = {
   sendQuery: async (message) => {
-    const data = await apiClient.post('', {
+    const data = await apiClient.post('placement-buddy-api', {
       question: message,
     })
 
