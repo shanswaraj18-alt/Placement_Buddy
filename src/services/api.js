@@ -13,7 +13,7 @@ const apiClient = axios.create({
 
 export const chatAPI = {
   sendQuery: async (message) => {
-    const data = await apiClient.post('/', {
+    const data = await apiClient.post('', {
       question: message,
     })
 
