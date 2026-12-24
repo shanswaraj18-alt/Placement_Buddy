@@ -34,12 +34,8 @@ function ChatInterface({ initialMessages = [] }) {
 
       const results = data.results || []
 
-      const answer = results.length > 0
-        ? results
-            .map((item) => item.content)
-            .filter(Boolean)
-            .join('\n\n')
-        : 'I could not find relevant information in the knowledge base. Please try another question.'
+const answer = data.response ||
+  'I could not find relevant information in the knowledge base. Please try another question.'
 
       const assistantMessage = {
         id: `msg-${Date.now()}-assistant`,

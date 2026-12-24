@@ -19,15 +19,12 @@ export const chatAPI = {
 
     const results = data.results || []
 
-    return {
-      success: data.success,
-      response: results
-        .map(item => item.content)
-        .filter(Boolean)
-        .join('\n\n'),
-      sources: results,
-      results,
-    }
+return {
+  success: data.success,
+  response: data.answer || 'No answer generated.',
+  sources: data.sources || results,
+  results,
+}
   },
 }
 

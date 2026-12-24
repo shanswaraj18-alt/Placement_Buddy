@@ -43,10 +43,14 @@ function SourceCitations({ sources = [], onSourceClick = null }) {
               </div>
 
               {item.content && (
-                <div className="source-citation-snippet">
-                  <em>{item.content}</em>
-                </div>
-              )}
+  <div className="source-citation-snippet">
+    <em>
+      {item.content.length > 200
+        ? `${item.content.substring(0, 200)}...`
+        : item.content}
+    </em>
+  </div>
+)}
 
               {typeof item.score === 'number' && (
                 <div className="source-citation-score">
